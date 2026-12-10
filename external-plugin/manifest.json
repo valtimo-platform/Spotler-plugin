@@ -1,0 +1,566 @@
+{
+  "pluginId": "ritense.spotler",
+  "version": "0.1.0",
+  "provider": "Ritense",
+  "translations": {
+    "en": {
+      "name": "Spotler",
+      "description": "Sends mail through Spotler.",
+      "config.clientId.label": "Client ID",
+      "config.clientId.tooltip": "The client ID of your Flowmailer API credentials.",
+      "config.accountId.label": "Account ID",
+      "config.accountId.tooltip": "The ID of your Flowmailer account, as shown in the Flowmailer dashboard.",
+      "config.clientSecret.label": "Client secret",
+      "config.clientSecret.tooltip": "The client secret that belongs to the client ID. Stored encrypted; leave empty when editing to keep the stored value.",
+      "config.defaultSenderEmail.label": "Default sender email",
+      "config.defaultSenderEmail.tooltip": "Used when a request names no sender, e.g. a building block that calls the generic mail interface without 'from', or the action without a sender email address.",
+      "config.defaultSenderEmail.placeholder": "noreply@example.com",
+      "config.defaultSenderName.label": "Default sender name",
+      "config.defaultSenderName.tooltip": "Optional display name for the default sender. Requires a default sender email.",
+      "config.renderedFlowSelector.label": "Default flow selector",
+      "config.renderedFlowSelector.tooltip": "Used when a mail is sent without a flow, for example through the Mail plugin. The flow selector of a Flowmailer flow without a template; the subject and content are sent as-is.",
+      "action.send-mail.to.label": "To",
+      "action.send-mail.to.tooltip": "Comma-separated recipients, e.g. a@example.com, Jane Doe <b@example.com>. A JSON array or a pv: list works too. Every recipient gets a separate message.",
+      "action.send-mail.cc.label": "CC",
+      "action.send-mail.cc.tooltip": "Optional comma-separated CC recipients. Like the classic plugin, each gets a separate message addressed to them.",
+      "action.send-mail.bcc.label": "BCC",
+      "action.send-mail.bcc.tooltip": "Optional comma-separated BCC recipients. Like the classic plugin, each gets a separate message addressed to them.",
+      "action.send-mail.senderEmail.label": "Sender's email address",
+      "action.send-mail.senderEmail.tooltip": "The address the e-mail is sent from. Empty: the default sender of the plugin configuration.",
+      "action.send-mail.senderName.label": "Sender's name",
+      "action.send-mail.senderName.tooltip": "Optional display name of the sender. Empty: the default sender name when the default sender is used.",
+      "action.send-mail.flowSelector.label": "Flow selector",
+      "action.send-mail.flowSelector.tooltip": "The flow selector of the Flowmailer flow whose template is used.",
+      "action.send-mail.subject.label": "Subject",
+      "action.send-mail.subject.tooltip": "The subject of the e-mail.",
+      "action.send-mail.data.label": "Template data",
+      "action.send-mail.data.tooltip": "Optional JSON object with the values for the template's variables, e.g. {\"name\": \"Jane\"}. A pv: expression holding an object works too.",
+      "action.send-mail.data.placeholder": "{\"name\": \"Jane\"}",
+      "contracts.nl.gzac.mail@1.title": "Mail",
+      "contracts.nl.gzac.mail@1.operations.send-rendered.title": "Send a rendered mail",
+      "contracts.nl.gzac.mail@1.operations.send-template.title": "Send a provider template"
+    },
+    "nl": {
+      "name": "Spotler",
+      "description": "Verstuurt mail via Spotler.",
+      "config.clientId.label": "Client-ID",
+      "config.clientId.tooltip": "De client-ID van je Flowmailer-API-credentials.",
+      "config.accountId.label": "Account-ID",
+      "config.accountId.tooltip": "Het ID van je Flowmailer-account, zoals het in het Flowmailer-dashboard staat.",
+      "config.clientSecret.label": "Client secret",
+      "config.clientSecret.tooltip": "Het client secret dat bij de client-ID hoort. Wordt versleuteld opgeslagen; laat het veld bij bewerken leeg om de opgeslagen waarde te houden.",
+      "config.defaultSenderEmail.label": "E-mailadres van standaardafzender",
+      "config.defaultSenderEmail.tooltip": "Wordt gebruikt als een verzoek geen afzender noemt, bijv. een bouwblok dat de algemene mailinterface aanroept zonder 'from', of de actie zonder e-mailadres van afzender.",
+      "config.defaultSenderEmail.placeholder": "noreply@gemeente.nl",
+      "config.defaultSenderName.label": "Naam van standaardafzender",
+      "config.defaultSenderName.tooltip": "Optionele weergavenaam van de standaardafzender. Werkt alleen met een e-mailadres van standaardafzender.",
+      "config.renderedFlowSelector.label": "Standaardflowselector",
+      "config.renderedFlowSelector.tooltip": "Wordt gebruikt als een mail zonder flow wordt verstuurd, bijvoorbeeld via de plugin Mail. De flowselector van een Flowmailer-flow zonder template; onderwerp en inhoud worden ongewijzigd verstuurd.",
+      "action.send-mail.to.label": "Aan",
+      "action.send-mail.to.tooltip": "Kommagescheiden ontvangers, bijv. a@voorbeeld.nl, Jan Jansen <b@voorbeeld.nl>. Een JSON-array of een pv:-lijst kan ook. Elke ontvanger krijgt een eigen bericht.",
+      "action.send-mail.cc.label": "CC",
+      "action.send-mail.cc.tooltip": "Optionele kommagescheiden CC-ontvangers. Net als bij de klassieke plugin krijgt elke ontvanger een eigen bericht dat aan hem is gericht.",
+      "action.send-mail.bcc.label": "BCC",
+      "action.send-mail.bcc.tooltip": "Optionele kommagescheiden BCC-ontvangers. Net als bij de klassieke plugin krijgt elke ontvanger een eigen bericht dat aan hem is gericht.",
+      "action.send-mail.senderEmail.label": "E-mailadres van afzender",
+      "action.send-mail.senderEmail.tooltip": "Het adres waarvandaan de e-mail wordt verstuurd. Leeg: de standaardafzender van de pluginconfiguratie.",
+      "action.send-mail.senderName.label": "Naam van afzender",
+      "action.send-mail.senderName.tooltip": "Optionele weergavenaam van de afzender. Leeg: de naam van de standaardafzender als die wordt gebruikt.",
+      "action.send-mail.flowSelector.label": "Flowselector",
+      "action.send-mail.flowSelector.tooltip": "De flowselector van de Flowmailer-flow waarvan de template wordt gebruikt.",
+      "action.send-mail.subject.label": "Onderwerp",
+      "action.send-mail.subject.tooltip": "Het onderwerp van de e-mail.",
+      "action.send-mail.data.label": "Templategegevens",
+      "action.send-mail.data.tooltip": "Optioneel JSON-object met de waarden voor de variabelen in de template, bijv. {\"naam\": \"Jan\"}. Een pv:-expressie met een object kan ook.",
+      "action.send-mail.data.placeholder": "{\"naam\": \"Jan\"}",
+      "contracts.nl.gzac.mail@1.title": "Mail",
+      "contracts.nl.gzac.mail@1.operations.send-rendered.title": "Een opgemaakte e-mail versturen",
+      "contracts.nl.gzac.mail@1.operations.send-template.title": "Een providertemplate versturen"
+    }
+  },
+  "compatibility": {
+    "minGzacVersion": "13.56.0"
+  },
+  "permissions": {
+    "capabilities": [
+      "http_request",
+      "log"
+    ],
+    "egress": [
+      "login.flowmailer.net",
+      "api.flowmailer.net"
+    ]
+  },
+  "configurationSchema": {
+    "type": "object",
+    "required": [
+      "clientId",
+      "accountId",
+      "clientSecret"
+    ],
+    "properties": {
+      "clientId": {
+        "type": "string",
+        "title": "Client ID",
+        "minLength": 1,
+        "maxLength": 255
+      },
+      "accountId": {
+        "type": "string",
+        "title": "Account ID",
+        "minLength": 1,
+        "maxLength": 64,
+        "pattern": "^[A-Za-z0-9._-]+$"
+      },
+      "clientSecret": {
+        "type": "string",
+        "title": "Client secret",
+        "minLength": 1,
+        "x-secret": true
+      },
+      "defaultSenderEmail": {
+        "type": "string",
+        "title": "Default sender email",
+        "maxLength": 320
+      },
+      "defaultSenderName": {
+        "type": "string",
+        "title": "Default sender name",
+        "maxLength": 255
+      },
+      "renderedFlowSelector": {
+        "type": "string",
+        "title": "Default flow selector",
+        "maxLength": 255
+      }
+    }
+  },
+  "actions": [
+    {
+      "key": "send-mail",
+      "title": "Send an email",
+      "description": "Send an email with a Spotler (Flowmailer) flow template",
+      "activityTypes": [
+        "SERVICE_TASK_START"
+      ],
+      "properties": [
+        {
+          "key": "to",
+          "type": "string",
+          "required": true
+        },
+        {
+          "key": "cc",
+          "type": "string",
+          "required": false
+        },
+        {
+          "key": "bcc",
+          "type": "string",
+          "required": false
+        },
+        {
+          "key": "senderEmail",
+          "type": "string",
+          "required": false
+        },
+        {
+          "key": "senderName",
+          "type": "string",
+          "required": false
+        },
+        {
+          "key": "flowSelector",
+          "type": "string",
+          "required": true
+        },
+        {
+          "key": "subject",
+          "type": "string",
+          "required": true
+        },
+        {
+          "key": "data",
+          "type": "string",
+          "required": false
+        }
+      ],
+      "outputs": [
+        "messageId"
+      ]
+    }
+  ],
+  "provides": [
+    {
+      "contract": "nl.gzac.mail@1",
+      "title": "Mail",
+      "operations": [
+        {
+          "key": "send-rendered",
+          "title": "Send a rendered mail",
+          "input": {
+            "type": "object",
+            "required": [
+              "to",
+              "subject"
+            ],
+            "anyOf": [
+              {
+                "required": [
+                  "html"
+                ]
+              },
+              {
+                "required": [
+                  "text"
+                ]
+              }
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "to": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 50,
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "email"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "email": {
+                      "type": "string",
+                      "minLength": 3,
+                      "maxLength": 320
+                    },
+                    "name": {
+                      "type": "string",
+                      "maxLength": 255
+                    }
+                  }
+                }
+              },
+              "cc": {
+                "type": "array",
+                "maxItems": 50,
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "email"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "email": {
+                      "type": "string",
+                      "minLength": 3,
+                      "maxLength": 320
+                    },
+                    "name": {
+                      "type": "string",
+                      "maxLength": 255
+                    }
+                  }
+                }
+              },
+              "bcc": {
+                "type": "array",
+                "maxItems": 50,
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "email"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "email": {
+                      "type": "string",
+                      "minLength": 3,
+                      "maxLength": 320
+                    },
+                    "name": {
+                      "type": "string",
+                      "maxLength": 255
+                    }
+                  }
+                }
+              },
+              "replyTo": {
+                "type": "array",
+                "maxItems": 10,
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "email"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "email": {
+                      "type": "string",
+                      "minLength": 3,
+                      "maxLength": 320
+                    },
+                    "name": {
+                      "type": "string",
+                      "maxLength": 255
+                    }
+                  }
+                }
+              },
+              "from": {
+                "type": "object",
+                "required": [
+                  "email"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "email": {
+                    "type": "string",
+                    "minLength": 3,
+                    "maxLength": 320
+                  },
+                  "name": {
+                    "type": "string",
+                    "maxLength": 255
+                  }
+                }
+              },
+              "subject": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 998
+              },
+              "html": {
+                "type": "string"
+              },
+              "text": {
+                "type": "string"
+              },
+              "attachments": {
+                "type": "array",
+                "maxItems": 20,
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "filename",
+                    "contentBase64"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "filename": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 255
+                    },
+                    "contentType": {
+                      "type": "string",
+                      "maxLength": 255
+                    },
+                    "contentBase64": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "reference": {
+                "type": "string",
+                "maxLength": 255
+              }
+            }
+          },
+          "outputs": [
+            "messageId"
+          ],
+          "output": {
+            "type": "object",
+            "properties": {
+              "messageId": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "key": "send-template",
+          "title": "Send a provider template",
+          "input": {
+            "type": "object",
+            "required": [
+              "to",
+              "templateId"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "to": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 50,
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "email"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "email": {
+                      "type": "string",
+                      "minLength": 3,
+                      "maxLength": 320
+                    },
+                    "name": {
+                      "type": "string",
+                      "maxLength": 255
+                    }
+                  }
+                }
+              },
+              "cc": {
+                "type": "array",
+                "maxItems": 50,
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "email"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "email": {
+                      "type": "string",
+                      "minLength": 3,
+                      "maxLength": 320
+                    },
+                    "name": {
+                      "type": "string",
+                      "maxLength": 255
+                    }
+                  }
+                }
+              },
+              "bcc": {
+                "type": "array",
+                "maxItems": 50,
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "email"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "email": {
+                      "type": "string",
+                      "minLength": 3,
+                      "maxLength": 320
+                    },
+                    "name": {
+                      "type": "string",
+                      "maxLength": 255
+                    }
+                  }
+                }
+              },
+              "replyTo": {
+                "type": "array",
+                "maxItems": 10,
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "email"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "email": {
+                      "type": "string",
+                      "minLength": 3,
+                      "maxLength": 320
+                    },
+                    "name": {
+                      "type": "string",
+                      "maxLength": 255
+                    }
+                  }
+                }
+              },
+              "from": {
+                "type": "object",
+                "required": [
+                  "email"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "email": {
+                    "type": "string",
+                    "minLength": 3,
+                    "maxLength": 320
+                  },
+                  "name": {
+                    "type": "string",
+                    "maxLength": 255
+                  }
+                }
+              },
+              "subject": {
+                "type": "string",
+                "maxLength": 998
+              },
+              "templateId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 255
+              },
+              "placeholders": {
+                "type": "object"
+              },
+              "attachments": {
+                "type": "array",
+                "maxItems": 20,
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "filename",
+                    "contentBase64"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "filename": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 255
+                    },
+                    "contentType": {
+                      "type": "string",
+                      "maxLength": 255
+                    },
+                    "contentBase64": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "reference": {
+                "type": "string",
+                "maxLength": 255
+              }
+            }
+          },
+          "outputs": [
+            "messageId"
+          ],
+          "output": {
+            "type": "object",
+            "properties": {
+              "messageId": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
