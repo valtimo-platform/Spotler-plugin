@@ -21,7 +21,7 @@ import com.ritense.valtimoplugins.spotler.config.SpotlerConfigurationProperties
 import com.ritense.valtimoplugins.spotler.plugin.SpotlerPluginFactory
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean
 import org.springframework.boot.context.properties.EnableConfigurationProperties
-import org.springframework.boot.web.client.RestTemplateBuilder
+import org.springframework.boot.restclient.RestTemplateBuilder
 import org.springframework.context.annotation.Bean
 import org.springframework.context.annotation.Configuration
 import org.springframework.web.client.RestTemplate
@@ -44,7 +44,7 @@ class SpotlerConfiguration {
     @ConditionalOnMissingBean(RestTemplate::class)
     fun restTemplate(spotlerConfigurationProperties: SpotlerConfigurationProperties): RestTemplate =
         RestTemplateBuilder()
-            .setConnectTimeout(Duration.ofSeconds(spotlerConfigurationProperties.connectTimeout ?: 60))
-            .setReadTimeout(Duration.ofSeconds(spotlerConfigurationProperties.connectTimeout ?: 60))
+            .connectTimeout(Duration.ofSeconds(spotlerConfigurationProperties.connectTimeout ?: 60))
+            .readTimeout(Duration.ofSeconds(spotlerConfigurationProperties.connectTimeout ?: 60))
             .build()
 }

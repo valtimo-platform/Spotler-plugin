@@ -16,7 +16,6 @@
 
 package com.ritense.valtimoplugins.spotler.service
 
-import com.fasterxml.jackson.databind.ObjectMapper
 import com.ritense.mail.MailDispatcher
 import com.ritense.valtimo.contract.basictype.EmailAddress
 import com.ritense.valtimo.contract.mail.model.MailMessageStatus
@@ -33,6 +32,7 @@ import org.springframework.web.client.HttpClientErrorException
 import org.springframework.web.client.HttpServerErrorException
 import org.springframework.web.client.HttpStatusCodeException
 import org.springframework.web.client.RestTemplate
+import tools.jackson.databind.ObjectMapper
 
 class SpotlerMailDispatcher(
     private val spotlerProperties: SpotlerProperties,
@@ -64,10 +64,11 @@ class SpotlerMailDispatcher(
     ): MailMessageStatus {
         try {
             val token = spotlerTokenService.getToken()
-            val httpEntity = HttpEntity(objectMapper.writeValueAsString(submitMessage), getHttpHeaders(token))
+            val body = objectMapper.writeValueAsString(submitMessage)
+            val httpEntity = HttpEntity(body, getHttpHeaders(token))
             val response = restTemplate.exchange(url, HttpMethod.POST, httpEntity, String::class.java)
 
-            if (httpEntity.body.encodeToByteArray().size > MAX_SIZE_EMAIL_BODY_IN_BYTES) {
+            if (body.encodeToByteArray().size > MAX_SIZE_EMAIL_BODY_IN_BYTES) {
                 throw IllegalStateException("Email exceeds max size of 25 mb")
             }
             return MailMessageStatus
@@ -76,7 +77,8 @@ class SpotlerMailDispatcher(
                     "SENT",
                     // Get id from header "location":
                     // "https://api.flowmailer.net/520/messages/202106110944460bfd0ca81fd281ef9e"
-                    response.headers.location.path
+                    response.headers.location!!
+                        .path
                         .split("/")
                         .last(),
                 ).build()
